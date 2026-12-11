@@ -48,9 +48,9 @@ for r = 1:M
     for c = 1:num_K
         val = eig_matrix(r, c);
         if log_eig(r, c) > midden_log
-            tekst_kleur = 'k'; % Zwarte tekst op lichte (gele) vakjes
+            tekst_kleur = 'k'; 
         else
-            tekst_kleur = 'w'; % Witte tekst op donkere (blauwe) vakjes
+            tekst_kleur = 'w'; 
         end
 
         if val >= 100
