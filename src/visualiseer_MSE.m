@@ -5,10 +5,10 @@ snapshots = 1:aantal_stappen;
 figure
 hold on
 plot(snapshots, 10*log10(MSE_evolutie), 'b','LineWidth',1);
-plot(snapshots,10*log10(Error_inst),'Color',[0.7 0.7 0.7])
 yline(10*log10(J_min_th),'--')
 yline(10*log10(J_min_LMS),'r--','LineWidth',1)
-legend('MSE (Monte Carlo)', 'J_{min, WF} (theoretisch)', 'J_{\infty, LMS} (theoretisch)', 'Location', 'best');
+plot(snapshots,10*log10(Error_inst),'Color',[0.7 0.7 0.7])
+legend('MSE (Monte Carlo)', 'J_{min, WF} (theoretisch)', 'J_{\infty, LMS} (theoretisch)','|e(n)²|, 1 realisatie', 'Location', 'best');
 
 xlabel('Iteratie n');
 ylabel('MSE (dB)');
