@@ -5,7 +5,7 @@ eig_matrix = zeros(M, num_K); % rijen = eigenwaarden kolommen = K
 for idx = 1:num_K
     K_curr = K_waarden(idx);
     n_links = ceil(K_curr/ 2);
-    n_rechts = floor(K_curr / 2);
+    n_rechts =floor(K_curr / 2);
 
     theta_Is = [-90 + (1:n_links) * 90 / (n_links + 1), ...
         (1:n_rechts) * 90 / (n_rechts + 1)];
@@ -33,7 +33,7 @@ cb = colorbar;
 colormap('parula');
 
 min_exp = floor(min(log_eig(:)));
-max_exp = ceil(max(log_eig(:)));
+max_exp= ceil(max(log_eig(:)));
 cb.Ticks = min_exp:max_exp;
 cb.TickLabels = arrayfun(@(x) sprintf('%g', 10^x), cb.Ticks, 'UniformOutput', false);
 

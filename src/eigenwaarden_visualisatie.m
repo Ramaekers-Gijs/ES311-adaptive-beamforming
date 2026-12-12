@@ -1,6 +1,6 @@
 function eigenwaarden_visualisatie(R, A_T_cte, A_I_cte, sigma2_cte)
     dB = -20:2:40;
-    N = length(dB);
+    N=length(dB);
 
     Amplitude_var = 10.^(dB/20);
     Power_var = 10.^(dB/10);
@@ -27,7 +27,10 @@ function eigenwaarden_visualisatie(R, A_T_cte, A_I_cte, sigma2_cte)
 end
 
 function plot_lijnen(x, y, titel, xlab)
-semilogy(x, y(1,:), '-o', x, y(2,:), '-s', x, y(3,:), '-^', 'MarkerSize', 4);
-grid on; xlim([-20 40]);
-title(titel); xlabel(xlab); ylabel('\lambda');
+    semilogy(x, y(1,:), '-o', x, y(2,:), '-s', x, y(3,:), '-^', 'MarkerSize', 4);
+    grid on; 
+    xlim([-20 40]);
+    title(titel); 
+    xlabel(xlab); 
+    ylabel('\lambda');
 end
