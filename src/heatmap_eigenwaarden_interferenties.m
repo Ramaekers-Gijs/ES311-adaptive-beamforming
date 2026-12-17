@@ -26,7 +26,7 @@ end
 
 log_eig = log10(eig_matrix);
 
-figure('Name', 'Eigenwaarden 2D Heatmap', 'Position', [150, 150, 800, 450]);
+figure('Name', 'Eigenwaarden ', 'Position', [150, 150, 800, 450]);
 imagesc(K_waarden, 1:M, log_eig);
 
 cb = colorbar;
@@ -37,9 +37,9 @@ max_exp= ceil(max(log_eig(:)));
 cb.Ticks = min_exp:max_exp;
 cb.TickLabels = arrayfun(@(x) sprintf('%g', 10^x), cb.Ticks, 'UniformOutput', false);
 
-title(sprintf('2D heatmap eigenwaarden van R'));
-xlabel('Aantal interferenties (K)');
-ylabel('Eigenwaarde index');
+title(sprintf('Eigenwaarden van R'),'FontSize',15);
+xlabel('Aantal interferenties (K)','FontSize',15);
+ylabel('Eigenwaarde index','FontSize',15);
 xticks(K_waarden);
 yticks(1:M);
 
@@ -65,7 +65,7 @@ for r = 1:M
             'HorizontalAlignment', 'center', ...
             'Color', tekst_kleur, ...
             'FontWeight', 'bold', ...
-            'FontSize', 9);
+            'FontSize', 17);
     end
 end
 end

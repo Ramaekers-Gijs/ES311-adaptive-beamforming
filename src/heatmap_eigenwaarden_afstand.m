@@ -17,11 +17,10 @@ end
 
 log_eig = log10(eig_matrix);
 
-figure('Name', 'Eigenwaarden 2D Heatmap - Hoekverschil Interferentie', 'Position', [150, 150, 750, 450]);
+figure('Name', 'Eigenwaarden Hoekverschil Interferentie', 'Position', [150, 150, 750, 450]);
 imagesc(1:num_hoeken, 1:M, log_eig);
 
 cb = colorbar;
-ylabel(cb, 'Eigenwaarde (logaritmische kleurschaal)', 'FontSize', 11);
 colormap('parula');
 
 min_exp = floor(min(log_eig(:)));
@@ -29,9 +28,9 @@ max_exp = ceil(max(log_eig(:)));
 cb.Ticks = min_exp:max_exp;
 cb.TickLabels = arrayfun(@(x) sprintf('%g', 10^x), cb.Ticks, 'UniformOutput', false);
 
-title(sprintf('2D Heatmap Eigenwaarden: 1 Interferentie naast Target (\\theta_T = %g°, M = %d)', theta_T, M));
-xlabel('Hoekverschil met Target \Delta\theta (graden)');
-ylabel('Eigenwaarde index (1 = grootste)');
+title(sprintf('Eigenwaarden: 1 Interferentie naast doel (\\theta_T = %g°, M = %d)', theta_T, M),'FontSize',15);
+xlabel('Hoekverschil met doel \Delta\theta (graden)','FontSize',15);
+ylabel('Eigenwaarde index (1 = grootste)','FontSize',15);
 xticks(1:num_hoeken);
 xticklabels(arrayfun(@(x) sprintf('%g°', x), delta_thetas, 'UniformOutput', false));
 yticks(1:M);
@@ -58,7 +57,7 @@ for r = 1:M
             'HorizontalAlignment', 'center', ...
             'Color', tekst_kleur, ...
             'FontWeight', 'bold', ...
-            'FontSize', 9);
+            'FontSize', 17);
     end
 end
 end
